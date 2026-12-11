@@ -161,6 +161,286 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         },
  *     },
  * }
+ * @psalm-type PimcoreStudioBackendConfig = array{
+ *     url_prefix?: scalar|Param|null, // Default: "/pimcore-studio/api"
+ *     open_api_scan_paths?: list<scalar|Param|null>,
+ *     api_token?: array{
+ *         lifetime?: int|Param, // Default: 3600
+ *     },
+ *     allowed_hosts_for_cors?: list<scalar|Param|null>,
+ *     security_firewall?: mixed,
+ *     asset_default_formats?: array<array{ // Default: []
+ *         resize_mode?: "resize"|"scaleByWidth"|"scaleByHeight"|Param,
+ *         width?: int|Param,
+ *         dpi?: int|Param,
+ *         format?: "JPEG"|"PNG"|Param,
+ *         quality?: int|Param,
+ *     }>,
+ *     element_recycle_bin_threshold?: int|Param, // Default: 100
+ *     mercure_settings?: array{
+ *         hub_url_server?: scalar|Param|null, // The url to the mercure hub for the server. This setting must be set and has no default, because the server url cannot be derived from the browser request. It is not checked at boot; when it is empty, no updates are published. This can also be the docker container name (e.g., http://mercure/.well-known/mercure). // Default: null
+ *         hub_url_client?: scalar|Param|null, // The url to the mercure hub for the (frontend) client. If it is not set, the default will be set to "http(s)://<YOUR_CURRENT_PIMCORE_HOST>/hub". It is possible to use "<PIMCORE_SCHEMA_HOST>" as a placeholder for the current schema and host if path to mercure should be different. // Default: null
+ *         jwt_key?: scalar|Param|null, // The key used to sign the JWT token. Must be longer than 256 bits. // Default: "some-secret-default"
+ *         cookie_lifetime?: int|Param, // Lifetime of the mercure cookie in seconds. Default is one hour. // Default: 3600
+ *         jwt_cookie_host?: scalar|Param|null, // Domain where to set the Mercure auth cookie, e.g. ".example.com". // Default: null
+ *         jwt_cookie_strictness?: bool|Param, // If true, use SameSite=Strict; if false, use SameSite=None. // Default: true
+ *     },
+ *     asset_download_settings?: array{
+ *         size_limit?: int|Param, // The maximum size of all assets together that can be downloaded in bytes. // Default: 5368709120
+ *         amount_limit?: int|Param, // The maximum amount of assets that can be downloaded at once. // Default: 1000
+ *     },
+ *     csv_settings?: array{
+ *         default_delimiter?: scalar|Param|null, // Default delimiter to be used for csv operations. // Default: ";"
+ *     },
+ *     grid?: array{
+ *         asset?: array{
+ *             predefined_columns?: list<array{ // Default: []
+ *                 group?: scalar|Param|null,
+ *                 key?: scalar|Param|null,
+ *             }>,
+ *         },
+ *         data_object?: array{
+ *             predefined_columns?: list<array{ // Default: []
+ *                 group?: scalar|Param|null,
+ *                 key?: scalar|Param|null,
+ *             }>,
+ *             skip_field_types?: list<scalar|Param|null>,
+ *         },
+ *     },
+ *     search_grid?: array{
+ *         asset?: array{
+ *             predefined_columns?: list<array{ // Default: []
+ *                 group?: scalar|Param|null,
+ *                 key?: scalar|Param|null,
+ *             }>,
+ *         },
+ *         data_object?: array{
+ *             predefined_columns?: list<array{ // Default: []
+ *                 group?: scalar|Param|null,
+ *                 key?: scalar|Param|null,
+ *             }>,
+ *         },
+ *     },
+ *     notes?: array{
+ *         types?: array{ // List all note types for asset, document, and data-object.
+ *             asset?: list<scalar|Param|null>,
+ *             document?: list<scalar|Param|null>,
+ *             data-object?: list<scalar|Param|null>,
+ *             ...<string, mixed>
+ *         },
+ *     },
+ *     notifications?: array{
+ *         channels?: array<array{ // Default: []
+ *             enabled?: bool|Param, // Disabling removes the channel from the preferences screen. // Default: true
+ *         }>,
+ *         email?: array{
+ *             template?: scalar|Param|null, // Twig template for notification emails. Receives: title, message, link, name, locale. // Default: "@PimcoreStudioBackend/notification/email.html.twig"
+ *         },
+ *     },
+ *     asset_metadata_adapter_mapping?: array<list<scalar|Param|null>>,
+ *     data_object_data_adapter_mapping?: array<list<scalar|Param|null>>,
+ *     document_type_adapter_mapping?: array<list<scalar|Param|null>>,
+ *     user?: array{
+ *         default_key_bindings?: list<array{ // Default: []
+ *             key?: scalar|Param|null,
+ *             action?: scalar|Param|null,
+ *             alt?: scalar|Param|null, // Default: false
+ *             ctrl?: scalar|Param|null, // Default: false
+ *             shift?: scalar|Param|null, // Default: false
+ *         }>,
+ *     },
+ *     open_api_servers?: list<array{ // Default: []
+ *         url?: scalar|Param|null, // The URL to the server.
+ *         description?: scalar|Param|null, // A description of the server.
+ *     }>,
+ *     widget_types?: list<scalar|Param|null>,
+ *     studio_perspectives?: array<array{ // Default: []
+ *         name?: scalar|Param|null,
+ *         icon?: null|array{
+ *             type?: "name"|"path"|Param,
+ *             value?: scalar|Param|null,
+ *         },
+ *         widgets_left?: array<scalar|Param|null>,
+ *         widgets_right?: array<scalar|Param|null>,
+ *         widgets_bottom?: array<scalar|Param|null>,
+ *         expanded_left?: scalar|Param|null, // The id of the widget that should be expanded on the left side. // Default: null
+ *         expanded_right?: scalar|Param|null, // The id of the widget that should be expanded on the right side. // Default: null
+ *         context_permissions?: array<array<scalar|Param|null>>,
+ *         ...<string, mixed>
+ *     }>,
+ *     element_tree_widgets?: array<array{ // Default: []
+ *         name?: scalar|Param|null,
+ *         element_type?: scalar|Param|null, // Default: "object"
+ *         page_size?: scalar|Param|null, // Default: null
+ *         icon?: null|array{
+ *             type?: "name"|"path"|Param,
+ *             value?: scalar|Param|null,
+ *         },
+ *         root_folder?: scalar|Param|null, // Default: "/"
+ *         show_root?: bool|Param, // Default: false
+ *         classes?: Param|string|list<scalar|Param|null>,
+ *         pql?: scalar|Param|null, // Default: null
+ *         context_permissions?: list<scalar|Param|null>,
+ *         ...<string, mixed>
+ *     }>,
+ *     studio_from_default_email?: scalar|Param|null, // Default: "studio-admin@pimcore.com"
+ *     documents?: array{
+ *         default_controllers?: array<string|Param>,
+ *     },
+ *     gdpr_data_extractor?: array{
+ *         data_objects?: array{ // Settings for DataObjects DataProvider
+ *             classes?: array<array{ // Default: []
+ *                 allow_delete?: bool|Param, // Allow delete of objects directly in preview grid. // Default: false
+ *                 ...<string, mixed>
+ *             }>,
+ *         },
+ *         assets?: array{ // Settings for Assets DataProvider
+ *             types?: list<scalar|Param|null>,
+ *         },
+ *     },
+ *     admin_settings?: array{
+ *         branding?: array{
+ *             background_shade?: scalar|Param|null, // Default: ""
+ *             brand_color?: scalar|Param|null, // Default: ""
+ *             login_screen_custom_background_image?: array{
+ *                 id?: scalar|Param|null,
+ *                 type?: scalar|Param|null,
+ *             },
+ *             custom_logo?: array{
+ *                 id?: scalar|Param|null,
+ *                 type?: scalar|Param|null,
+ *             },
+ *         },
+ *         assets?: array{
+ *             hide_edit_image?: bool|Param, // Default: false
+ *             disable_tree_preview?: bool|Param, // Default: false
+ *         },
+ *     },
+ *     mcp?: array{ // MCP (Model Context Protocol) server configuration (experimental)
+ *         authentication?: array{
+ *             tokens?: array<list<scalar|Param|null>>,
+ *         },
+ *     },
+ *     oauth?: array{ // Embedded OAuth 2.1 authorization server (experimental; opt-in). Isolated from the application's global security configuration.
+ *         enabled?: bool|Param, // Master switch for the embedded OAuth authorization server. Default off. // Default: false
+ *         issuer?: scalar|Param|null, // Issuer identifier (iss) advertised in metadata, returned in the authorization response, stamped on issued tokens and verified by the resource server, e.g. "https://pimcore.example.com". Required once oauth.enabled is true. // Default: null
+ *         access_token_ttl?: int|Param, // Access-token lifetime in seconds. // Default: 3600
+ *         auth_code_ttl?: int|Param, // Authorization-code lifetime in seconds. // Default: 600
+ *         refresh_token_ttl?: int|Param, // Refresh-token lifetime in seconds. // Default: 2592000
+ *         consent_path?: scalar|Param|null, // Studio UI route the authorize endpoint redirects to for login/consent. // Default: "/pimcore-studio/oauth/consent"
+ *         allow_localhost_loopback_redirect?: bool|Param, // Also accept http://localhost:{port} loopback redirect URIs (any port), alongside the RFC 8252 IP literals 127.0.0.1/[::1]. RFC 8252 marks "localhost" as NOT RECOMMENDED, but some native clients use it; see https://github.com/anthropics/claude-code/issues/42765. Set to false to require IP literals (RFC-strict). // Default: true
+ *         cors_allowed_origins?: list<scalar|Param|null>,
+ *         client_id_metadata_documents?: array{ // Client ID Metadata Documents (CIMD): accept an HTTPS URL as the client_id and fetch the client metadata from it, instead of pre-registration. No registration endpoint is exposed. Opt-in; default off.
+ *             enabled?: bool|Param, // Resolve URL-form client_ids and advertise support in metadata. // Default: false
+ *             allowed_hosts?: list<scalar|Param|null>,
+ *             allow_insecure?: bool|Param, // Dev only: permit http and private/loopback client_id URLs. Never enable in production. // Default: false
+ *             cache_ttl?: int|Param, // Seconds to cache a fetched client metadata document. // Default: 300
+ *         },
+ *         dynamic_client_registration?: array{ // RFC 7591 Dynamic Client Registration. Exposes an open (unauthenticated) registration endpoint so clients without prior credentials can self-register. Opt-in; default off.
+ *             enabled?: bool|Param, // Expose POST /pimcore-oauth/register and advertise it in metadata. // Default: false
+ *         },
+ *         keys?: array{ // Signing/encryption key material. Reference via env vars; never commit secrets.
+ *             private_key?: scalar|Param|null, // Path or contents of the JWT signing private key. // Default: null
+ *             public_key?: scalar|Param|null, // Path or contents of the JWT signing public key. // Default: null
+ *             passphrase?: scalar|Param|null, // Passphrase for the private key, if any. // Default: null
+ *             encryption_key?: scalar|Param|null, // Encryption key for auth codes and refresh tokens. // Default: null
+ *         },
+ *         clients?: array<array{ // Default: []
+ *             name?: scalar|Param|null,
+ *             redirect_uris?: list<scalar|Param|null>,
+ *         }>,
+ *         resources?: list<array{ // Default: []
+ *             uri?: scalar|Param|null, // Canonical resource URI (audience).
+ *             scopes_supported?: list<scalar|Param|null>,
+ *             authorization_servers?: list<scalar|Param|null>,
+ *         }>,
+ *     },
+ *     rate_limiting?: array{ // General rate limiting configuration for all Studio API endpoints.
+ *         enabled?: bool|Param, // Enable or disable general rate limiting for all Studio API endpoints. // Default: true
+ *     },
+ *     translations?: array{
+ *         path?: scalar|Param|null, // Default: null
+ *         auto_create_missing_keys?: bool|Param, // Default: true
+ *     },
+ *     twig?: array{ // Configure the Twig sandbox policy.
+ *         sandbox_security_policy?: array{
+ *             tags?: list<scalar|Param|null>,
+ *             filters?: list<scalar|Param|null>,
+ *             functions?: list<scalar|Param|null>,
+ *         },
+ *     },
+ *     config_location?: array{
+ *         element_tree_widgets?: array{
+ *             write_target?: array{
+ *                 type?: "symfony-config"|"settings-store"|"disabled"|Param, // Default: "symfony-config"
+ *                 options?: list<mixed>,
+ *             },
+ *             read_target?: array{
+ *                 type?: "symfony-config"|"settings-store"|Param, // Default: null
+ *                 options?: list<mixed>,
+ *             },
+ *         },
+ *         studio_perspectives?: array{
+ *             write_target?: array{
+ *                 type?: "symfony-config"|"settings-store"|"disabled"|Param, // Default: "symfony-config"
+ *                 options?: list<mixed>,
+ *             },
+ *             read_target?: array{
+ *                 type?: "symfony-config"|"settings-store"|Param, // Default: null
+ *                 options?: list<mixed>,
+ *             },
+ *         },
+ *         admin_settings?: array{
+ *             write_target?: array{
+ *                 type?: "symfony-config"|"settings-store"|"disabled"|Param, // Default: "symfony-config"
+ *                 options?: list<mixed>,
+ *             },
+ *             read_target?: array{
+ *                 type?: "symfony-config"|"settings-store"|Param, // Default: null
+ *                 options?: list<mixed>,
+ *             },
+ *         },
+ *     },
+ * }
+ * @psalm-type PimcoreStudioUiConfig = array{
+ *     url_path?: scalar|Param|null, // Default: "/pimcore-studio"
+ *     asset_upload?: array{
+ *         max_parallel_uploads?: int|Param, // How many asset uploads a single browser tab sends at the same time. Lower this if bursts of uploads exhaust the PHP-FPM pool. // Default: 5
+ *     },
+ *     static_resources?: array{
+ *         css?: list<scalar|Param|null>,
+ *         js?: list<scalar|Param|null>,
+ *         editmode?: array{
+ *             css?: list<scalar|Param|null>,
+ *             js?: list<scalar|Param|null>,
+ *         },
+ *     },
+ *     wysiwyg?: array{
+ *         defaultEditorConfig?: array{
+ *             document?: mixed, // Default: []
+ *             dataObject?: mixed, // Default: []
+ *         },
+ *     },
+ *     csp_header?: bool|array{ // Can be used to enable or disable the Content Security Policy headers.
+ *         enabled?: bool|Param, // Default: true
+ *         exclude_paths?: list<scalar|Param|null>,
+ *         additional_urls?: array{
+ *             default-src?: list<scalar|Param|null>,
+ *             img-src?: list<scalar|Param|null>,
+ *             script-src?: list<scalar|Param|null>,
+ *             style-src?: list<scalar|Param|null>,
+ *             connect-src?: list<scalar|Param|null>,
+ *             font-src?: list<scalar|Param|null>,
+ *             media-src?: list<scalar|Param|null>,
+ *             frame-src?: list<scalar|Param|null>,
+ *         },
+ *     },
+ *     pagination?: array{
+ *         page_size_options?: list<int|Param>,
+ *         default_page_size?: int|Param, // Page size a listing starts with. Must be one of page_size_options. // Default: 20
+ *         max_page_size?: int|Param, // Upper bound for page sizes users may enter in the page-size changer. Keep it well below the search index result window (index.max_result_window). // Default: 200
+ *     },
+ * }
  * @psalm-type FrameworkConfig = array{
  *     secret?: scalar|Param|null,
  *     http_method_override?: bool|Param, // Set true to enable support for the '_method' request parameter to determine the intended HTTP method on POST requests. // Default: false
@@ -451,7 +731,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         log_channel?: scalar|Param|null, // The channel of log message. Null to let Symfony decide. // Default: null
  *     }>,
  *     web_link?: bool|array{ // Web links configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *     },
  *     lock?: Param|bool|string|array{ // Lock configuration
  *         enabled?: bool|Param, // Default: true
@@ -504,11 +784,11 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         }>,
  *     },
  *     scheduler?: bool|array{ // Scheduler configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *     },
  *     disallow_search_engine_index?: bool|Param, // Enabled by default when debug is enabled. // Default: true
  *     http_client?: bool|array{ // HTTP Client configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *         max_host_connections?: int|Param, // The maximum number of connections to a single host.
  *         default_options?: array{
  *             headers?: array<mixed>,
@@ -828,28 +1108,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             cache_pool?: string|Param, // The cache pool to use for storing the limiter state // Default: "cache.rate_limiter"
  *             storage_service?: string|Param|null, // The service ID of a custom storage implementation, this precedes any configured "cache_pool" // Default: null
  *         },
- *         two_factor?: array{
- *             check_path?: scalar|Param|null, // Default: "/2fa_check"
- *             post_only?: bool|Param, // Default: true
- *             auth_form_path?: scalar|Param|null, // Default: "/2fa"
- *             always_use_default_target_path?: bool|Param, // Default: false
- *             default_target_path?: scalar|Param|null, // Default: "/"
- *             success_handler?: scalar|Param|null, // Default: null
- *             failure_handler?: scalar|Param|null, // Default: null
- *             authentication_required_handler?: scalar|Param|null, // Default: null
- *             auth_code_parameter_name?: scalar|Param|null, // Default: "_auth_code"
- *             trusted_parameter_name?: scalar|Param|null, // Default: "_trusted"
- *             remember_me_sets_trusted?: scalar|Param|null, // Default: false
- *             multi_factor?: bool|Param, // Default: false
- *             prepare_on_login?: bool|Param, // Default: false
- *             prepare_on_access_denied?: bool|Param, // Default: false
- *             enable_csrf?: scalar|Param|null, // Default: false
- *             csrf_parameter?: scalar|Param|null, // Default: "_csrf_token"
- *             csrf_token_id?: scalar|Param|null, // Default: "two_factor"
- *             csrf_header?: scalar|Param|null, // Default: null
- *             csrf_token_manager?: scalar|Param|null, // Default: "scheb_two_factor.csrf_token_manager"
- *             provider?: scalar|Param|null, // Default: null
- *         },
  *         x509?: array{
  *             provider?: scalar|Param|null,
  *             user?: scalar|Param|null, // Default: "SSL_CLIENT_S_DN_Email"
@@ -1043,6 +1301,28 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             always_remember_me?: bool|Param, // Default: false
  *             remember_me_parameter?: scalar|Param|null, // Default: "_remember_me"
  *         },
+ *         two_factor?: array{
+ *             check_path?: scalar|Param|null, // Default: "/2fa_check"
+ *             post_only?: bool|Param, // Default: true
+ *             auth_form_path?: scalar|Param|null, // Default: "/2fa"
+ *             always_use_default_target_path?: bool|Param, // Default: false
+ *             default_target_path?: scalar|Param|null, // Default: "/"
+ *             success_handler?: scalar|Param|null, // Default: null
+ *             failure_handler?: scalar|Param|null, // Default: null
+ *             authentication_required_handler?: scalar|Param|null, // Default: null
+ *             auth_code_parameter_name?: scalar|Param|null, // Default: "_auth_code"
+ *             trusted_parameter_name?: scalar|Param|null, // Default: "_trusted"
+ *             remember_me_sets_trusted?: scalar|Param|null, // Default: false
+ *             multi_factor?: bool|Param, // Default: false
+ *             prepare_on_login?: bool|Param, // Default: false
+ *             prepare_on_access_denied?: bool|Param, // Default: false
+ *             enable_csrf?: scalar|Param|null, // Default: false
+ *             csrf_parameter?: scalar|Param|null, // Default: "_csrf_token"
+ *             csrf_token_id?: scalar|Param|null, // Default: "two_factor"
+ *             csrf_header?: scalar|Param|null, // Default: null
+ *             csrf_token_manager?: scalar|Param|null, // Default: "scheb_two_factor.csrf_token_manager"
+ *             provider?: scalar|Param|null, // Default: null
+ *         },
  *     }>,
  *     access_control?: list<array{ // Default: []
  *         request_matcher?: scalar|Param|null, // Default: null
@@ -1104,7 +1384,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         enabled?: bool|Param, // Default: false
  *     },
  *     intl?: bool|array{
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *     },
  *     cssinliner?: bool|array{
  *         enabled?: bool|Param, // Default: false
@@ -1548,6 +1828,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  * }
  * @psalm-type DoctrineMigrationsConfig = array{
+ *     enable_service_migrations?: bool|Param, // Whether to enable fetching migrations from the service container. // Default: false
  *     migrations_paths?: array<scalar|Param|null>,
  *     services?: array<scalar|Param|null>,
  *     factories?: array<scalar|Param|null>,
@@ -1813,115 +2094,148 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     intercept_redirects?: bool|Param, // Default: false
  *     excluded_ajax_paths?: scalar|Param|null, // Default: "^/((index|app(_[\\w]+)?)\\.php/)?_wdt"
  * }
- * @psalm-type PimcoreAdminConfig = array{
- *     gdpr_data_extractor?: array{
- *         dataObjects?: array{ // Settings for DataObjects DataProvider
- *             classes?: list<array{ // MY_CLASS_NAME: include: true allowDelete: false includedRelations: - manualSegemens - calculatedSegments // Default: []
- *                 include?: bool|Param, // Set if class should be considered in export. // Default: true
- *                 allowDelete?: bool|Param, // Allow delete of objects directly in preview grid. // Default: false
- *                 includedRelations?: list<scalar|Param|null>,
+ * @psalm-type PimcoreGenericDataIndexConfig = array{
+ *     index_service?: array{
+ *         client_params?: array{
+ *             client_name?: scalar|Param|null, // Name of search client from to be used. // Default: "default"
+ *             client_type?: scalar|Param|null, // Type of search client to be used. Allowed values: openSearch, elasticsearch. Supports env vars. // Default: "openSearch"
+ *             index_prefix?: scalar|Param|null, // Default: "pimcore_"
+ *         },
+ *         search_settings?: array{
+ *             list_page_size?: scalar|Param|null, // Default: 60
+ *             list_max_filter_options?: scalar|Param|null, // Default: 500
+ *             full_text_search_fields?: list<scalar|Param|null>,
+ *             search_analyzer_attributes?: array<array{ // Default: []
+ *                 fields?: mixed, // Default: []
  *             }>,
  *         },
- *         assets?: array{ // Settings for Assets DataProvider
- *             types?: list<array{ // asset types // Default: []
+ *         index_settings?: mixed, // Default: []
+ *         reindex_settings?: array{
+ *             max_polls?: int|Param, // Maximum number of polling attempts when waiting for an async reindex task (default: 720 = 1 hour at 5-second intervals). // Default: 720
+ *             poll_interval?: int|Param, // Seconds to wait between reindex task status polls. // Default: 5
+ *             mapping_change_strategy?: "recreate"|"copy"|Param, // How a mapping change is applied to an index with documents written under the old mapping. "recreate" (default): the documents are copied as they are; if their old values do not fit the new mapping, the index is recreated empty and rebuilt from the database. "copy": fields whose old values do not fit are left out of the copy, so the documents stay searchable while the rebuild refills them; the index is recreated only as a last resort. // Default: "recreate"
+ *         },
+ *         queue_settings?: array{
+ *             worker_count?: scalar|Param|null, // Default: 1
+ *             min_batch_size?: scalar|Param|null, // Default: 5
+ *             max_batch_size?: scalar|Param|null, // Default: 400
+ *         },
+ *         calculated_fields_index_mode?: "live"|"query_store"|Param, // Where index values of calculated fields come from: "live" executes the calculator during indexing (default), "query_store" reads the save-time value from the object query table and never executes the calculator while indexing. // Default: "live"
+ *         system_fields_settings?: array{
+ *             general?: array<array{ // Default: []
+ *                 type?: scalar|Param|null,
+ *                 analyzer?: scalar|Param|null,
+ *                 ignore_above?: scalar|Param|null,
+ *                 properties?: mixed, // Default: []
+ *                 fields?: mixed, // Default: []
+ *             }>,
+ *             document?: array<array{ // Default: []
+ *                 type?: scalar|Param|null,
+ *                 analyzer?: scalar|Param|null,
+ *                 ignore_above?: scalar|Param|null,
+ *                 properties?: mixed, // Default: []
+ *                 fields?: mixed, // Default: []
+ *             }>,
+ *             data_object?: array<array{ // Default: []
+ *                 type?: scalar|Param|null,
+ *                 analyzer?: scalar|Param|null,
+ *                 ignore_above?: scalar|Param|null,
+ *                 properties?: mixed, // Default: []
+ *                 fields?: mixed, // Default: []
+ *             }>,
+ *             asset?: array<array{ // Default: []
+ *                 type?: scalar|Param|null,
+ *                 analyzer?: scalar|Param|null,
+ *                 ignore_above?: scalar|Param|null,
+ *                 properties?: mixed, // Default: []
+ *                 fields?: mixed, // Default: []
  *             }>,
  *         },
  *     },
- *     objects?: array{
- *         notes_events?: array{
- *             types?: list<scalar|Param|null>,
- *         },
+ *     snapshot?: array{ // Export/import of the whole search index as a portable file bundle (generic-data-index:snapshot:*).
+ *         storage?: scalar|Param|null, // Flysystem storage service id the snapshots are written to and read from. // Default: "pimcore.generic_data_index_snapshot.storage"
+ *         page_size?: int|Param, // Maximum documents fetched per search_after page during export. // Default: 1000
+ *         page_bytes?: int|Param, // Adaptive raw JSON byte target per export page: pages shrink below page_size as documents get larger. Not a hard ceiling, since document size is only known after a page was fetched. // Default: 16777216
+ *         bulk_size?: int|Param, // Maximum documents per bulk request during import. // Default: 1000
+ *         import_workers?: int|Param, // Worker processes (bin/console subprocesses) that send bulk requests concurrently during import; each keeps one request in flight. More workers use the search engine's write threads in parallel (bounded by its write queue). // Default: 4
+ *         bulk_bytes?: int|Param, // Raw JSON byte budget per import bulk request. A request is sent as soon as either bulk_size documents or this many bytes are pending. // Default: 16777216
  *     },
- *     assets?: array{
- *         notes_events?: array{
- *             types?: list<scalar|Param|null>,
- *         },
- *         hide_edit_image?: bool|Param, // Default: false
- *         disable_tree_preview?: bool|Param, // Default: true
- *     },
- *     documents?: array{
- *         notes_events?: array{
- *             types?: list<scalar|Param|null>,
- *         },
- *         email_search?: list<scalar|Param|null>,
- *     },
- *     notifications?: bool|array{
- *         enabled?: bool|Param, // Default: true
- *         check_new_notification?: bool|array{ // Can be used to enable or disable the check of new notifications (url: /admin/notification/find-last-unread).
- *             enabled?: bool|Param, // Default: true
- *             interval?: int|Param, // Interval in seconds to check new notifications // Default: 30
- *         },
- *     },
- *     user?: array{
- *         default_key_bindings?: list<array{ // Default: []
- *             key?: scalar|Param|null,
- *             action?: scalar|Param|null,
- *             alt?: scalar|Param|null, // Default: false
- *             ctrl?: scalar|Param|null, // Default: false
- *             shift?: scalar|Param|null, // Default: false
- *         }>,
- *     },
- *     admin_languages?: list<scalar|Param|null>,
- *     export?: array{
- *         version_suffix?: bool|Param, // Default: false
- *     },
- *     csrf_protection?: array{
- *         excluded_routes?: list<scalar|Param|null>,
- *     },
- *     admin_csp_header?: bool|array{ // Can be used to enable or disable the Content Security Policy headers.
- *         enabled?: bool|Param, // Default: true
- *         exclude_paths?: list<scalar|Param|null>,
- *         additional_urls?: array{
- *             default-src?: list<scalar|Param|null>,
- *             img-src?: list<scalar|Param|null>,
- *             script-src?: list<scalar|Param|null>,
- *             style-src?: list<scalar|Param|null>,
- *             connect-src?: list<scalar|Param|null>,
- *             font-src?: list<scalar|Param|null>,
- *             media-src?: list<scalar|Param|null>,
- *             frame-src?: list<scalar|Param|null>,
- *         },
- *     },
- *     custom_admin_path_identifier?: scalar|Param|null, // Default: null
- *     custom_admin_route_name?: scalar|Param|null, // Default: "my_custom_admin_entry_point"
- *     branding?: array{
- *         login_screen_invert_colors?: bool|Param, // Default: false
- *         color_login_screen?: scalar|Param|null, // Default: null
- *         color_admin_interface?: scalar|Param|null, // Default: null
- *         color_admin_interface_background?: scalar|Param|null, // Default: null
- *         login_screen_custom_image?: scalar|Param|null, // Default: ""
- *     },
- *     session?: array{
- *         attribute_bags?: array<array{ // Default: []
- *             storage_key?: scalar|Param|null, // Default: null
- *         }>,
- *     },
- *     translations?: array{
- *         path?: scalar|Param|null, // Default: null
- *     },
- *     security_firewall?: mixed,
- *     config_location?: array{
- *         admin_system_settings?: array{
- *             write_target?: array{
- *                 type?: "symfony-config"|"settings-store"|"disabled"|Param, // Default: "symfony-config"
- *                 options?: list<mixed>,
- *             },
- *             read_target?: array{
- *                 type?: "symfony-config"|"settings-store"|Param, // Default: null
- *                 options?: list<mixed>,
- *             },
- *         },
+ *     index_versions?: array{ // Raise a number when code changes the indexed values without changing the mapping (calculators, UpdateIndexDataEvent subscribers, custom adapters). generic-data-index:deployment:reindex with --all or the matching index option then rebuilds that index from the database.
+ *         assets?: int|Param, // Default: 0
+ *         documents?: int|Param, // Default: 0
+ *         folders?: int|Param, // Default: 0
+ *         classes?: array<int|Param>,
  *     },
  * }
- * @psalm-type WebpackEncoreConfig = array{
- *     output_path?: scalar|Param|null, // The path where Encore is building the assets - i.e. Encore.setOutputPath()
- *     crossorigin?: false|"anonymous"|"use-credentials"|Param, // crossorigin value when Encore.enableIntegrityHashes() is used, can be false (default), anonymous or use-credentials // Default: false
- *     preload?: bool|Param, // preload all rendered script and link tags automatically via the http2 Link header. // Default: false
- *     cache?: bool|Param, // Enable caching of the entry point file(s) // Default: false
- *     strict_mode?: bool|Param, // Throw an exception if the entrypoints.json file is missing or an entry is missing from the data // Default: true
- *     builds?: array<scalar|Param|null>,
- *     script_attributes?: array<scalar|Param|null>,
- *     link_attributes?: array<scalar|Param|null>,
+ * @psalm-type PimcoreElasticsearchClientConfig = array{
+ *     es_clients?: array<array{ // Default: []
+ *         dsn?: scalar|Param|null, // DSN string: elasticsearch://user:pass@host:port?ssl_verify=bool. When set, overrides hosts/username/password/ssl_verification. // Default: null
+ *         name?: scalar|Param|null,
+ *         hosts?: list<scalar|Param|null>,
+ *         logger_channel?: scalar|Param|null, // Logger channel to be used for elasticsearch client logs // Default: "pimcore.elasticsearch.default"
+ *         username?: scalar|Param|null, // Username for elasticsearch authentication
+ *         password?: scalar|Param|null, // Password for elasticsearch authentication
+ *         ca_bundle?: scalar|Param|null, // Path to certificate authority file (.crt)
+ *         ssl_key?: scalar|Param|null, // Path to private SSL key file (.key)
+ *         ssl_cert?: scalar|Param|null, // Path to PEM formatted SSL cert file (.cert)
+ *         ssl_password?: scalar|Param|null, // If private key and certificate require a password (default: null)
+ *         ssl_verification?: bool|Param, // Enable or disable the SSL verification (default: true)
+ *         http_options?: list<scalar|Param|null>,
+ *         cloud_id?: scalar|Param|null, // Elastic Cloud Id for elasticsearch cloud authentication
+ *         api_key?: scalar|Param|null, // Elastic Cloud API key for elasticsearch cloud authentication
+ *     }>,
+ * }
+ * @psalm-type PimcoreOpenSearchClientConfig = array{
+ *     clients?: array<array{ // Default: []
+ *         dsn?: scalar|Param|null, // DSN string: opensearch://user:pass@host:port?ssl_verify=bool. When set, overrides hosts/username/password/ssl_verification. // Default: null
+ *         name?: scalar|Param|null,
+ *         hosts?: list<scalar|Param|null>,
+ *         logger_channel?: scalar|Param|null, // Logger channel to be used for opensearch client logs // Default: "pimcore.opensearch.default"
+ *         log_404_errors?: bool|Param, // Enables logging of 404 errors (default: false) // Default: false
+ *         username?: scalar|Param|null, // Username for opensearch authentication // Default: "admin"
+ *         password?: scalar|Param|null, // Password for opensearch authentication // Default: "admin"
+ *         ssl_key?: scalar|Param|null, // Path to private SSL key file (.key)
+ *         ssl_cert?: scalar|Param|null, // Path to PEM formatted SSL cert file (.cert)
+ *         ssl_password?: scalar|Param|null, // If private key and certificate require a password (default: null)
+ *         ssl_verification?: bool|Param, // Enable or disable the SSL verification (default: true)
+ *         aws_region?: scalar|Param|null, // Will set the setSigV4Region()
+ *         aws_service?: scalar|Param|null, // Will set the setSigV4ServicesetSigV4Service()
+ *         aws_key?: scalar|Param|null, // Will set the setSigV4CredentialProvider() key
+ *         aws_secret?: scalar|Param|null, // Will set the setSigV4CredentialProvider() key
+ *     }>,
+ * }
+ * @psalm-type MercureConfig = array{
+ *     hubs?: array<array{ // Default: []
+ *         url?: scalar|Param|null, // URL of the hub's publish endpoint
+ *         public_url?: scalar|Param|null, // URL of the hub's public endpoint // Default: null
+ *         jwt?: Param|string|array{ // JSON Web Token configuration.
+ *             value?: scalar|Param|null, // JSON Web Token to use to publish to this hub.
+ *             provider?: scalar|Param|null, // The ID of a service to call to provide the JSON Web Token.
+ *             factory?: scalar|Param|null, // The ID of a service to call to create the JSON Web Token.
+ *             publish?: list<scalar|Param|null>,
+ *             subscribe?: list<scalar|Param|null>,
+ *             secret?: scalar|Param|null, // The JWT Secret to use.
+ *             passphrase?: scalar|Param|null, // The JWT secret passphrase. // Default: ""
+ *             algorithm?: scalar|Param|null, // The algorithm to use to sign the JWT // Default: "hmac.sha256"
+ *         },
+ *         jwt_provider?: scalar|Param|null, // Deprecated: The child node "jwt_provider" at path "mercure.hubs..jwt_provider" is deprecated, use "jwt.provider" instead. // The ID of a service to call to generate the JSON Web Token.
+ *         bus?: scalar|Param|null, // Name of the Messenger bus where the handler for this hub must be registered. Default to the default bus if Messenger is enabled.
+ *     }>,
+ *     default_hub?: scalar|Param|null,
+ *     default_cookie_lifetime?: int|Param|null, // Default lifetime of the cookie containing the JWT, in seconds. Defaults to the value of "framework.session.cookie_lifetime". // Default: null
+ *     enable_profiler?: bool|Param, // Deprecated: The child node "enable_profiler" at path "mercure.enable_profiler" is deprecated. // Enable Symfony Web Profiler integration.
+ * }
+ * @psalm-type PimcoreGenericExecutionEngineConfig = array{
+ *     error_handling?: "continue_on_error"|"stop_on_first_error"|Param, // Specifies how errors should be handled for all job run executions. // Default: "continue_on_error"
+ *     cleanup?: array{ // Opt-in deletion of old job runs. The newest run of every job name is always kept.
+ *         enabled?: bool|Param, // Runs the cleanup with the maintenance task. // Default: false
+ *         older_than_days?: scalar|Param|null, // Deletes runs in a final state (finished, finished with errors, failed, cancelled) older than this many days. Null or 0 means no age limit. // Default: null
+ *         max_entries?: scalar|Param|null, // Deletes the oldest runs in a final state while there are more runs than this. Null or 0 means no count limit. // Default: null
+ *     },
+ *     execution_context?: list<array{ // Default: []
+ *         translations_domain?: scalar|Param|null, // Translation domain which should be used by the job run. Default value is "admin". // Default: "admin"
+ *         error_handling?: "continue_on_error"|"stop_on_first_error"|Param, // Error handling behavior which should be used by the job run. Overrides the global value.
+ *     }>,
  * }
  * @psalm-type PimcoreConfig = array{
  *     bundles?: array{ // Define parameters for Pimcore Bundle Locator
@@ -1962,6 +2276,14 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         },
  *     },
  *     objects?: array{
+ *         link_sanitizer?: array{
+ *             strict?: bool|Param, // Reject javascript:/vbscript:/script-executing data: URL schemes and event-handler or malformed attributes in the free-form "attributes" string rendered by the DataObject Link data type (getHtml()/__toString()), closing GHSA-h78x-47qg-qjmq. Independent of the Document Link editable setting. Defaults to false to preserve existing behavior; the permissive default is deprecated since 2026.3 and will be removed in 2027.1. See Pimcore\Model\DataObject\Data\Link\SanitizerPolicy. // Default: false
+ *             blocked_url_schemes?: list<scalar|Param|null>,
+ *             block_unsafe_data_urls?: bool|Param, // Also reject script-executing data: URLs when "strict" is true (data:image/* other than data:image/svg+xml stays allowed, e.g. for a downloadable data-uri image). Has no effect while "strict" is false. // Default: true
+ *         },
+ *         block?: array{
+ *             unserialize_allowed_classes?: list<scalar|Param|null>,
+ *         },
  *         ignore_localized_query_fallback?: bool|Param, // Default: false
  *         tree_paging_limit?: int|Param, // Default: 30
  *         auto_save_interval?: int|Param, // Default: 60
@@ -2015,6 +2337,11 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         thumbnails?: array{
  *             allowed_formats?: list<scalar|Param|null>,
  *             max_scaling_factor?: float|Param, // Default: 5.0
+ *             cache_lifetime?: int|Param, // Lifetime in seconds for the HTTP caching headers (Cache-Control, Expires) sent when a thumbnail is delivered through the thumbnail service. // Default: 604800
+ *         },
+ *         storage_operation_queue?: array{ // Defers the physical part of asset folder moves/deletes on storages that cannot rename directories natively (e.g. object storage such as S3). Operations are recorded in the asset_storage_operation_queue table and applied by the pimcore:assets:storage-queue:process command, which must be scheduled (e.g. nightly cron) when this feature is enabled.
+ *             enabled?: bool|Param, // Default: false
+ *             resolve_frontend_paths?: bool|Param, // Only relevant with a configured assets.frontend_prefixes.source. When true (default), frontend URLs of original asset files under a pending folder move are built from the pre-move physical path, which is what a prefix pointing straight at the storage (CDN, bucket) needs. Set to false when the prefix is served through Pimcore itself (e.g. a route resolving the asset by its path via Asset::getByPath()), so that URLs always carry the current logical path and the queue-aware storage adapter resolves the physical location on read. // Default: true
  *         },
  *         frontend_prefixes?: array{
  *             source?: scalar|Param|null, // Default: ""
@@ -2108,6 +2435,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             disable_events?: bool|Param, // Default: false
  *             use_hardlinks?: bool|Param, // Default: true
  *             disable_stack_trace?: bool|Param, // Default: false
+ *             skip_initial_version?: bool|Param, // Do not create a version when an asset is created (uploaded). The persisted state is versioned lazily when the asset is modified for the first time, so write-once assets never occupy version storage while the original state of edited assets stays restorable. // Default: false
  *         },
  *         icc_rgb_profile?: scalar|Param|null, // Absolute path to default ICC RGB profile (if no embedded profile is given) // Default: null
  *         icc_cmyk_profile?: scalar|Param|null, // Absolute path to default ICC CMYK profile (if no embedded profile is given) // Default: null
@@ -2143,6 +2471,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 matching?: list<scalar|Param|null>,
  *             }>,
  *         },
+ *         mime_mappings?: array<scalar|Param|null>,
  *     },
  *     documents?: array{
  *         doc_types?: array{
@@ -2166,6 +2495,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             disable_stack_trace?: bool|Param, // Default: false
  *         },
  *         default_controller?: scalar|Param|null, // Default: "App\\Controller\\DefaultController::defaultAction"
+ *         auto_provide_templates?: bool|Param, // Automatically provide the list of selectable templates for a document. If false, you must provide your own templates by creating a "Pimcore\Controller\Config\Template\TemplateProviderInterface" service and tagging it as "pimcore.template_provider". // Default: true
  *         error_pages?: array{
  *             default?: scalar|Param|null, // Default: null
  *             localized?: list<scalar|Param|null>,
@@ -2177,6 +2507,15 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         editables?: array{
  *             map?: array<scalar|Param|null>,
  *             prefixes?: list<scalar|Param|null>,
+ *             unserialize_allowed_classes?: list<scalar|Param|null>,
+ *             link_sanitizer?: array{
+ *                 strict?: bool|Param, // Reject javascript:/vbscript:/script-executing data: URL schemes and editor-supplied event-handler attributes (e.g. onclick) in the Link editable, closing GHSA-9g27-c28m-8xg5, and stop emitting its internal data (linktype, path, text, ...) as <a> attributes. Defaults to false to preserve existing behavior; the permissive default is deprecated since 2026.3 and will be removed in 2027.1. See Pimcore\Model\Document\Editable\Link\AttributeSanitizer. // Default: false
+ *                 blocked_url_schemes?: list<scalar|Param|null>,
+ *                 block_unsafe_data_urls?: bool|Param, // Also reject script-executing data: URLs when "strict" is true (data:image/* other than data:image/svg+xml stays allowed, e.g. for a downloadable data-uri image). Has no effect while "strict" is false. // Default: true
+ *             },
+ *             embed_sanitizer?: array{
+ *                 strict?: bool|Param, // Require the Embed editable's URL to be a well-formed http(s) URL with a host, free of characters that are significant in HTML, before handing it to Embera (which returns anything no oEmbed provider recognizes unchanged). Defaults to false to preserve existing behavior; the permissive default is deprecated since 2026.3 and will be removed in 2027.1. See Pimcore\Model\Document\Editable\Embed\UrlSanitizer. // Default: false
+ *             },
  *         },
  *         areas?: array{
  *             autoload?: bool|Param, // Default: true
@@ -2218,6 +2557,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             locale_params?: list<scalar|Param|null>,
  *         },
  *     },
+ *     cache?: array{
+ *         max_write_items?: int|Param, // Maximum number of items that are written to the object cache within a single request. Additional items are dropped (and logged) on cleanup. Raise this on requests that legitimately touch many cacheable items. // Default: 50
+ *         handle_cli?: bool|Param, // Whether the object cache should also write items to the cache in CLI mode. Disabled by default as long-running CLI scripts tend to produce race conditions. // Default: false
+ *     },
  *     full_page_cache?: bool|array{
  *         enabled?: bool|Param, // Default: true
  *         lifetime?: scalar|Param|null, // Optional output-cache lifetime (in seconds) after the cache expires, if not defined the cache will be cleaned on every action inside the CMS, otherwise not (for high traffic sites) // Default: null
@@ -2228,7 +2571,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     context?: array<array{ // Default: []
  *         routes?: list<null|array{ // Default: []
  *             path?: scalar|Param|null, // Default: false
- *             route?: scalar|Param|null, // Default: false
  *             host?: scalar|Param|null, // Default: false
  *             methods?: list<scalar|Param|null>,
  *         }>,
@@ -2237,9 +2579,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         toolbar?: array{
  *             excluded_routes?: list<null|array{ // Default: []
  *                 path?: scalar|Param|null, // Default: false
- *                 route?: scalar|Param|null, // Default: false
  *                 host?: scalar|Param|null, // Default: false
  *                 methods?: list<scalar|Param|null>,
+ *                 route?: scalar|Param|null, // Default: false
  *             }>,
  *         },
  *     },
@@ -2313,6 +2655,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 modify?: bool|Param, // a short hand for save, publish, unpublish, delete + rename
  *                 objectLayout?: scalar|Param|null, // if set, the user will see the configured custom data object layout
  *             }>,
+ *             custom_extensions?: array<mixed>,
  *         }>,
  *         transitions?: list<array{ // Default: []
  *             name?: scalar|Param|null,
@@ -2353,6 +2696,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 }>,
  *                 changePublishedState?: "no_change"|"force_unpublished"|"force_published"|"save_version"|Param, // Change published state of element while transition (only available for documents and data objects). // Default: "no_change"
  *                 unsavedChangesBehaviour?: "save"|"warn"|"ignore"|Param, // Behaviour when workflow transition gets applied but there are unsaved changes // Default: "warn"
+ *                 custom_extensions?: array<mixed>,
  *             },
  *         }>,
  *         globalActions?: list<array{ // Default: []
@@ -2382,6 +2726,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                     service?: scalar|Param|null, // Define a custom service for rendering custom HTML within the note modal.
  *                 },
  *             },
+ *             custom_extensions?: array<mixed>,
  *         }>,
  *     }>,
  *     httpclient?: array{
@@ -2485,6 +2830,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 allowed_classes?: list<scalar|Param|null>,
  *                 blocked_functions?: list<scalar|Param|null>,
  *                 hard_blocked_methods?: array<list<scalar|Param|null>>,
+ *                 hard_blocked_method_patterns?: array<list<scalar|Param|null>>,
  *             },
  *         },
  *     },
@@ -2498,6 +2844,16 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     product_registration?: array{
  *         instance_identifier?: scalar|Param|null, // Unique identifier of that Pimcore instance. Will be generated during install.
  *         product_key?: scalar|Param|null, // Product registration key obtained during product registration. It is based on `instance_identifier` and `pimcore.encryption.secret`.
+ *     },
+ *     cdn?: array{
+ *         base_url?: scalar|Param|null, // Public base URL of the CDN (scheme + host) used for URL-based purges of original assets that nginx serves directly off disk and that therefore never receive a Cache-Tag from PHP, e.g. https://cdn.example.com. Use env var CDN_BASE_URL. // Default: "%env(CDN_BASE_URL)%"
+ *         excluded_paths?: list<scalar|Param|null>,
+ *         image_optimizer_source_formats?: list<scalar|Param|null>,
+ *         fastly?: array{
+ *             api_token?: scalar|Param|null, // Fastly API token with purge_select scope. Use env var FASTLY_API_TOKEN. // Default: "%env(FASTLY_API_TOKEN)%"
+ *             service_id?: scalar|Param|null, // Fastly service ID. Use env var FASTLY_API_SERVICE. // Default: "%env(FASTLY_API_SERVICE)%"
+ *             api_base_url?: scalar|Param|null, // Base URL for the Fastly API. Override for local testing against a mock. Use env var FASTLY_API_BASE_URL. // Default: "%env(FASTLY_API_BASE_URL)%"
+ *         },
  *     },
  *     config_location?: array{
  *         image_thumbnails?: array{
@@ -2575,6 +2931,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     parameters?: ParametersConfig,
  *     services?: ServicesConfig,
  *     pimcore_custom_reports?: PimcoreCustomReportsConfig,
+ *     pimcore_studio_backend?: PimcoreStudioBackendConfig,
+ *     pimcore_studio_ui?: PimcoreStudioUiConfig,
  *     framework?: FrameworkConfig,
  *     security?: SecurityConfig,
  *     twig?: TwigConfig,
@@ -2589,14 +2947,19 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     knp_paginator?: KnpPaginatorConfig,
  *     debug?: DebugConfig,
  *     web_profiler?: WebProfilerConfig,
- *     pimcore_admin?: PimcoreAdminConfig,
- *     webpack_encore?: WebpackEncoreConfig,
+ *     pimcore_generic_data_index?: PimcoreGenericDataIndexConfig,
+ *     pimcore_elasticsearch_client?: PimcoreElasticsearchClientConfig,
+ *     pimcore_open_search_client?: PimcoreOpenSearchClientConfig,
+ *     mercure?: MercureConfig,
+ *     pimcore_generic_execution_engine?: PimcoreGenericExecutionEngineConfig,
  *     pimcore?: PimcoreConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
  *         services?: ServicesConfig,
  *         pimcore_custom_reports?: PimcoreCustomReportsConfig,
+ *         pimcore_studio_backend?: PimcoreStudioBackendConfig,
+ *         pimcore_studio_ui?: PimcoreStudioUiConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,

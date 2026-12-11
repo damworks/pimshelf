@@ -15,7 +15,8 @@
 
 namespace App;
 
-use Pimcore\Bundle\AdminBundle\PimcoreAdminBundle;
+use Pimcore\Bundle\StudioBackendBundle\PimcoreStudioBackendBundle;
+use Pimcore\Bundle\StudioUiBundle\PimcoreStudioUiBundle;
 use Pimcore\Bundle\QuillBundle\PimcoreQuillBundle;
 use Pimcore\HttpKernel\BundleCollection\BundleCollection;
 use Pimcore\Kernel as PimcoreKernel;
@@ -29,8 +30,11 @@ class Kernel extends PimcoreKernel
      */
     public function registerBundlesToCollection(BundleCollection $collection): void
     {
-        if (class_exists(PimcoreAdminBundle::class)) {
-            $collection->addBundle(new PimcoreAdminBundle(), 60);
+        if (class_exists(PimcoreStudioBackendBundle::class)) {
+            $collection->addBundle(new PimcoreStudioBackendBundle(), 60);
+        }
+        if (class_exists(PimcoreStudioUiBundle::class)) {
+            $collection->addBundle(new PimcoreStudioUiBundle());
         }
         if (class_exists(PimcoreQuillBundle::class)) {
             $collection->addBundle(new PimcoreQuillBundle());
