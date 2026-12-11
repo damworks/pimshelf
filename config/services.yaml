@@ -1,5 +1,6 @@
 parameters:
     secret: O24e399eNe/KKoNAl9xNLCOg/+hjJ3NVJDMMjEx840I=
+    pimcore.encryption.secret: def00000fd7ef9c32a590c1fc8817c43a0d6962494ae809e9c89ff86ea5734288f2b8291d5f73e904e72859f085aadb5ec5e632d743474019d4dd675dad8a60441a7a3b9
 
     # customize the full path to external executables
     # normally they are auto-detected by `which program` or auto-discovered in the configured path in
